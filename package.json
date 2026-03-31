@@ -5,14 +5,17 @@
   "private": true,
   "main": "dist/index.js",
   "scripts": {
-    "start": "tsx ./src/index.ts",
-    "build": "tsc",
+    "dev": "tsx ./src/index.ts",
+    "start": "node ./dist/index.js",
+    "build": "tsc && chmod 755 dist/index.js",
     "lint": "eslint src/**/*",
-    "test": "vitest ./src"
+    "test": "vitest ./src",
+    "open-config": "bash scripts/open-claude-config.sh"
   },
   "author": "Mike DiDomizio",
   "license": "ISC",
   "devDependencies": {
+    "@types/node": "^25.5.0",
     "@typescript-eslint/eslint-plugin": "^5.48.0",
     "@typescript-eslint/parser": "^5.48.0",
     "eslint": "^8.31.0",
@@ -20,7 +23,11 @@
     "eslint-plugin-prettier": "^4.2.1",
     "prettier": "^2.8.1",
     "tsx": "^4.19.4",
-    "typescript": "^4.9.4",
+    "typescript": "^5.6.3",
     "vitest": "^0.30.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.76"
   }
 }
